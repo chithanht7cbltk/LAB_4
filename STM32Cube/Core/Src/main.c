@@ -95,12 +95,15 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  clear_all_led();
-  clear_all_7seg();
-  while (1)
-  {
-	  fsm_automatic_run();
-	  fsm_setting_run();
+  clear_all();
+
+  SCH_Init();
+    SCH_Add_Task(getKeyInput, 0, 10);
+    SCH_Add_Task(fsm_automatic_run, 0, 250);
+    SCH_Add_Task(fsm_setting_run, 0, 250);
+    while (1)
+    {
+      SCH_Dispatch_Tasks();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -247,8 +250,7 @@ static void MX_GPIO_Init(void)
 
 /* USER CODE BEGIN 4 */
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
-	timerRun();
-	getKeyInput();
+	SCH_Update();
 }
 /* USER CODE END 4 */
 

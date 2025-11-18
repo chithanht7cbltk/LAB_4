@@ -7,43 +7,47 @@
 
 #include "fsm_automatic.h"
 
+
 void fsm_automatic_run()
 {
 	switch (status_horizontal_traffic)
 	{
 	case INIT:
-		status_horizontal_traffic = AUTO_RED; // Thoi gian chuyen trang thai led giao thong
+		status_horizontal_traffic = AUTO_RED;
 		counter_horizontal = red_duration - 1;
 		update_buffer_horizontal();
 		index_buffer_horizontal = 0;
-		setTimer(1, time_scan_7seg);				  // Quet led
-		setTimer(0, red_duration * 1000); // thoi gian red on
-		setTimer(2, 1250);				  // giam counter led 7 doan
+
+		counter_scan_horizontal = 2;
+		counter_led_horizontal = red_duration*4;
+		counter_7seg_horizontal = 5;
 		break;
 	case AUTO_RED:
-		if (timer_flag[1] == 1)
+		count_down_horizontal();
+
+		if (counter_scan_horizontal <= 0)
 		{
 			red_on_horizontal();
 			update_7seg_horizontal(index_buffer_horizontal);
 			index_buffer_horizontal++;
 			if (index_buffer_horizontal >= 2)
 				index_buffer_horizontal = 0;
-			setTimer(1, time_scan_7seg);
+			counter_scan_horizontal = 2;
 		}
 
-		if (timer_flag[0] == 1)
+		if (counter_led_horizontal <= 0)
 		{
 			status_horizontal_traffic = AUTO_GREEN;
 			counter_horizontal = green_duration;
 			update_buffer_horizontal();
-			setTimer(0, green_duration * 1000);
+			counter_led_horizontal = green_duration*4;
 		}
 
-		if (timer_flag[2] == 1)
+		if (counter_7seg_horizontal <= 0)
 		{
 			counter_horizontal--;
 			update_buffer_horizontal();
-			setTimer(2, 1000);
+			counter_7seg_horizontal = 4;
 		}
 
 		if (isButtonPressed(1) == 1)
@@ -54,29 +58,31 @@ void fsm_automatic_run()
 
 		break;
 	case AUTO_GREEN:
-		if (timer_flag[1] == 1)
+		count_down_horizontal();
+
+		if (counter_scan_horizontal <= 0)
 		{
 			green_on_horizontal();
 			update_7seg_horizontal(index_buffer_horizontal);
 			index_buffer_horizontal++;
 			if (index_buffer_horizontal >= 2)
 				index_buffer_horizontal = 0;
-			setTimer(1, time_scan_7seg);
+			counter_scan_horizontal = 2;
 		}
 
-		if (timer_flag[0] == 1)
+		if (counter_led_horizontal <= 0)
 		{
 			status_horizontal_traffic = AUTO_YELLOW;
 			counter_horizontal = yellow_duration;
 			update_buffer_horizontal();
-			setTimer(0, yellow_duration * 1000);
+			counter_led_horizontal = yellow_duration*4;
 		}
 
-		if (timer_flag[2] == 1)
+		if (counter_7seg_horizontal <= 0)
 		{
 			counter_horizontal--;
 			update_buffer_horizontal();
-			setTimer(2, 1000);
+			counter_7seg_horizontal = 4;
 		}
 
 		if (isButtonPressed(1) == 1)
@@ -87,29 +93,31 @@ void fsm_automatic_run()
 
 		break;
 	case AUTO_YELLOW:
-		if (timer_flag[1] == 1)
+		count_down_horizontal();
+
+		if (counter_scan_horizontal <= 0)
 		{
 			yellow_on_horizontal();
 			update_7seg_horizontal(index_buffer_horizontal);
 			index_buffer_horizontal++;
 			if (index_buffer_horizontal >= 2)
 				index_buffer_horizontal = 0;
-			setTimer(1, time_scan_7seg);
+			counter_scan_horizontal = 2;
 		}
 
-		if (timer_flag[0] == 1)
+		if (counter_led_horizontal <= 0)
 		{
 			status_horizontal_traffic = AUTO_RED;
 			counter_horizontal = red_duration;
 			update_buffer_horizontal();
-			setTimer(0, red_duration * 1000);
+			counter_led_horizontal = red_duration*4;
 		}
 
-		if (timer_flag[2] == 1)
+		if (counter_7seg_horizontal <= 0)
 		{
 			counter_horizontal--;
 			update_buffer_horizontal();
-			setTimer(2, 1000);
+			counter_7seg_horizontal = 4;
 		}
 
 		if (isButtonPressed(1) == 1)
@@ -123,6 +131,7 @@ void fsm_automatic_run()
 		break;
 	}
 
+
 	switch (status_vertical_traffic)
 	{
 	case INIT:
@@ -130,34 +139,37 @@ void fsm_automatic_run()
 		counter_vertical = green_duration - 1;
 		update_buffer_vertical();
 		index_buffer_vertical = 0;
-		setTimer(4, time_scan_7seg); // Quet led
-		setTimer(3, green_duration * 1000);
-		setTimer(5, 1300); // giam counter led 7 doan
+
+		counter_scan_vertical = 2;
+		counter_led_vertical = green_duration*4;
+		counter_7seg_vertical = 5;
+
 		break;
 	case AUTO_RED:
+		count_down_vertical();
 
-		if (timer_flag[4] == 1)
+		if (counter_scan_vertical <= 0)
 		{
 			red_on_vertical();
 			update_7seg_vertical(index_buffer_vertical++);
 			if (index_buffer_vertical >= 2)
 				index_buffer_vertical = 0;
-			setTimer(4, time_scan_7seg);
+			counter_scan_vertical = 2;
 		}
 
-		if (timer_flag[3] == 1)
+		if (counter_led_vertical <= 0)
 		{
 			status_vertical_traffic = AUTO_GREEN;
 			counter_vertical = green_duration;
 			update_buffer_vertical();
-			setTimer(3, green_duration * 1000);
+			counter_led_vertical = green_duration*4;
 		}
 
-		if (timer_flag[5] == 1)
+		if (counter_7seg_vertical <= 0)
 		{
 			counter_vertical--;
 			update_buffer_vertical();
-			setTimer(5, 1000);
+			counter_7seg_vertical = 4;
 		}
 
 		if (isButtonPressed(1) == 1)
@@ -168,29 +180,30 @@ void fsm_automatic_run()
 
 		break;
 	case AUTO_GREEN:
+		count_down_vertical();
 
-		if (timer_flag[4] == 1)
+		if (counter_scan_vertical <= 0)
 		{
 			green_on_vertical();
 			update_7seg_vertical(index_buffer_vertical++);
 			if (index_buffer_vertical >= 2)
 				index_buffer_vertical = 0;
-			setTimer(4, time_scan_7seg);
+			counter_scan_vertical = 2;
 		}
 
-		if (timer_flag[3] == 1)
+		if (counter_led_vertical <= 0)
 		{
 			status_vertical_traffic = AUTO_YELLOW;
 			counter_vertical = yellow_duration;
 			update_buffer_vertical();
-			setTimer(3, yellow_duration * 1000);
+			counter_led_vertical = yellow_duration*4;
 		}
 
-		if (timer_flag[5] == 1)
+		if (counter_7seg_vertical <= 0)
 		{
 			counter_vertical--;
 			update_buffer_vertical();
-			setTimer(5, 1000);
+			counter_7seg_vertical = 4;
 		}
 
 		if (isButtonPressed(1) == 1)
@@ -201,28 +214,30 @@ void fsm_automatic_run()
 
 		break;
 	case AUTO_YELLOW:
-		if (timer_flag[4] == 1)
+		count_down_vertical();
+
+		if (counter_scan_vertical <= 0)
 		{
 			yellow_on_vertical();
 			update_7seg_vertical(index_buffer_vertical++);
 			if (index_buffer_vertical >= 2)
 				index_buffer_vertical = 0;
-			setTimer(4, time_scan_7seg);
+			counter_scan_vertical = 2;
 		}
 
-		if (timer_flag[3] == 1)
+		if (counter_led_vertical <= 0)
 		{
 			status_vertical_traffic = AUTO_RED;
 			counter_vertical = red_duration;
 			update_buffer_vertical();
-			setTimer(3, red_duration * 1000);
+			counter_led_vertical = red_duration*4;
 		}
 
-		if (timer_flag[5] == 1)
+		if (counter_7seg_vertical <= 0)
 		{
 			counter_vertical--;
 			update_buffer_vertical();
-			setTimer(5, 1000);
+			counter_7seg_vertical = 4;
 		}
 
 		if (isButtonPressed(1) == 1)

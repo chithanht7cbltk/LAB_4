@@ -15,6 +15,7 @@
 #include "led7_segment.h"
 #include "fsm_setting.h"
 #include "fsm_automatic.h"
+#include "scheduler.h"
 
 
 #define INIT	1
@@ -54,7 +55,21 @@ extern int counter_vertical;
 
 extern int time_scan_7seg;
 
+extern int counter_scan_horizontal;
+extern int counter_led_horizontal;
+extern int counter_7seg_horizontal;
+
+extern int counter_scan_vertical;
+extern int counter_led_vertical;
+extern int counter_7seg_vertical;
+
+extern int counter_delay;
+extern int counter_waiting_custom;
+
 void set_tmp_duration();
 void clear_all();
+void blinky_led();
 
+void count_down_horizontal();
+void count_down_vertical();
 #endif /* INC_GLOBAL_H_ */

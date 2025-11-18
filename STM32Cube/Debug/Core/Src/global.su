@@ -1,2 +1,5 @@
-global.c:33:6:set_tmp_duration	4	static
-global.c:40:6:clear_all	8	static
+global.c:44:6:set_tmp_duration	4	static
+global.c:51:6:clear_all	8	static
+global.c:57:6:count_down_horizontal	4	static
+global.c:64:6:count_down_vertical	4	static
+global.c:71:6:blinky_led	8	static

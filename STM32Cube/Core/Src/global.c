@@ -30,6 +30,17 @@ int counter_vertical = 3;
 
 int time_scan_7seg = 500;
 
+int counter_scan_horizontal;
+int counter_led_horizontal;
+int counter_7seg_horizontal;
+
+int counter_scan_vertical;
+int counter_led_vertical;
+int counter_7seg_vertical;
+
+int counter_delay;
+int counter_waiting_custom;
+
 void set_tmp_duration()
 {
     red_duration_tmp = red_duration;
@@ -43,5 +54,21 @@ void clear_all()
     clear_all_led();
 }
 
+void count_down_horizontal()
+{
+    counter_scan_horizontal--;
+	counter_led_horizontal--;
+	counter_7seg_horizontal--;
+}
 
+void count_down_vertical()
+{
+    counter_scan_vertical--;
+	counter_led_vertical--;
+	counter_7seg_vertical--;
+}
+
+void blinky_led (){
+	HAL_GPIO_TogglePin(GPIOA, LED_RED_Pin);
+}
 
