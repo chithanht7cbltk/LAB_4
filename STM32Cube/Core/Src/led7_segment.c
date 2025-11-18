@@ -129,3 +129,19 @@ void update_buffer_vertical()
 	led_buffer_vertical[1] = counter_vertical % 10;
 }
 
+// Hàm này sẽ chạy task 5ms hoặc 10ms
+//void scan_7seg_run()
+//{
+//	static int index_scan = 0;
+//
+//	// Quét đồng thời cả hàng ngang và hàng dọc
+//	update_7seg_horizontal(index_scan);
+//	update_7seg_vertical(index_scan);
+//
+//	// Tăng biến index để lần sau quét led tiếp theo
+//	index_scan++;
+//	if (index_scan >= 2)
+//	{
+//		index_scan = 0;
+//	}
+//}

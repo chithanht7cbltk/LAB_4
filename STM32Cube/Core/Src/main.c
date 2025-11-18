@@ -99,8 +99,10 @@ int main(void)
 
   SCH_Init();
     SCH_Add_Task(getKeyInput, 0, 10);
-    SCH_Add_Task(fsm_automatic_run, 0, 250);
-    SCH_Add_Task(fsm_setting_run, 0, 250);
+    SCH_Add_Task(fsm_automatic_run, 0, 100);
+    SCH_Add_Task(fsm_setting_run, 0, 50);
+    SCH_Add_Task(blinky_led, 0, 250);
+//    SCH_Add_Task(scan_7seg_run, 0, 10);
     while (1)
     {
       SCH_Dispatch_Tasks();

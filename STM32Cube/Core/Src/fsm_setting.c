@@ -33,15 +33,20 @@ void fsm_setting_run()
 		if (isButtonPressed(1) == 1)
 		{
 			status_horizontal_traffic = MODE2;
-			counter_waiting_custom = 40; // đợi nút 1 chuyển mode
+			counter_waiting_custom = 40;
 		}
 		set_tmp_duration();
 
 		break;
+
+	// --- CHỈNH ĐỎ (RED) ---
 	case MODE2:
 		counter_waiting_custom--;
 		enable_vertical(0);
-		display_number_vertical(2);
+
+		// SỬA Ở ĐÂY: Đổi số 2 thành số 1
+		display_number_vertical(1);
+
 		counter_horizontal = red_duration_tmp;
 		update_buffer_horizontal();
 
@@ -68,7 +73,7 @@ void fsm_setting_run()
 			red_duration = red_duration_tmp;
 			status_horizontal_traffic = MODE1;
 			clear_all();
-			counter_delay = 4;
+			counter_delay = 2;
 		}
 		if (counter_waiting_custom <= 0)
 		{
@@ -76,10 +81,15 @@ void fsm_setting_run()
 		}
 
 		break;
+
+	// --- CHỈNH XANH (GREEN) ---
 	case MODE3:
 		counter_waiting_custom--;
 		enable_vertical(0);
-		display_number_vertical(3);
+
+		// SỬA Ở ĐÂY: Đổi số 3 thành số 2
+		display_number_vertical(2);
+
 		counter_horizontal = green_duration_tmp;
 		update_buffer_horizontal();
 
@@ -96,7 +106,6 @@ void fsm_setting_run()
 		}
 		if (isButtonPressed(2) == 1)
 		{
-			// Tang thoi gian green
 			green_duration_tmp++;
 			if (green_duration_tmp > 99)
 				green_duration_tmp = 0;
@@ -106,7 +115,7 @@ void fsm_setting_run()
 			green_duration = green_duration_tmp;
 			status_horizontal_traffic = MODE1;
 			clear_all();
-			counter_delay = 4;
+			counter_delay = 2;
 		}
 		if (counter_waiting_custom <= 0)
 		{
@@ -114,10 +123,15 @@ void fsm_setting_run()
 		}
 
 		break;
+
+	// --- CHỈNH VÀNG (YELLOW) ---
 	case MODE4:
 		counter_waiting_custom--;
 		enable_vertical(0);
-		display_number_vertical(4);
+
+		// SỬA Ở ĐÂY: Đổi số 4 thành số 3
+		display_number_vertical(3);
+
 		counter_horizontal = yellow_duration_tmp;
 		update_buffer_horizontal();
 
@@ -135,7 +149,6 @@ void fsm_setting_run()
 		}
 		if (isButtonPressed(2) == 1)
 		{
-			// Tang thoi gian yellow
 			yellow_duration_tmp++;
 			if (yellow_duration_tmp > 99)
 				yellow_duration_tmp = 0;
@@ -145,7 +158,7 @@ void fsm_setting_run()
 			yellow_duration = yellow_duration_tmp;
 			status_horizontal_traffic = MODE1;
 			clear_all();
-			counter_delay = 4;
+			counter_delay = 2;
 		}
 		if (counter_waiting_custom <= 0)
 		{

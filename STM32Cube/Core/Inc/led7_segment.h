@@ -24,4 +24,6 @@ void clear_all_7seg();
 void update_buffer_horizontal();
 void update_buffer_vertical();
 
+void scan_7seg_run();
+
 #endif /* INC_LED7_SEGMENT_H_ */
